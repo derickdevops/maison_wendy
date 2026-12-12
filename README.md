@@ -8,7 +8,7 @@ A new restaurant website inspired by the engineering structure of [Ysairen_proje
 - Full-bleed food photography, a responsive menu, category filtering, dish search, and accessible native dish-detail dialogs.
 - A table-request form with browser/server validation, opening-day rules, date/time inputs, party sizes, loading/error states, and configurable email delivery.
 - Local fonts, social-sharing artwork, favicon, robots metadata, and a sitemap when a real domain is configured.
-- A single-stage Dockerfile, non-root production runtime, health endpoint, and Docker-only instructions. No orchestration platform is required.
+- A student Dockerfile exercise, standalone production configuration, health endpoint, and Docker-only instructions. The Dockerfile is intentionally omitted so the student can write it.
 
 ## Content to replace before real publication
 
@@ -57,9 +57,9 @@ There is no reservation database or public reservation list. The server sends em
 
 The server applies validation, a 16 KB body limit, same-origin checks, a honeypot, a minimum completion time, and a bounded process-local rate limit of eight requests/minute. The limit resets on restart and is shared by visitors to this one process. A public production deployment needs stronger anti-abuse protection and monitoring.
 
-## 3. Understand the single-stage Dockerfile
+## 3. Complete the single-stage Dockerfile exercise
 
-There is one `FROM node:24-alpine` instruction. The same image installs all build dependencies, builds Next.js, and runs the standalone server. This is easier to learn but produces a larger image than a multi-stage build.
+Read [the student exercise](docs/dockerfile-exercise.pdf), then create your own `Dockerfile` at the repository root. Use one stage based on Node.js 24 Alpine to install dependencies, build Next.js, and run its standalone server. A single-stage image is easier to learn but larger than a multi-stage image.
 
 The order matters: install dependencies and build first, then set `NODE_ENV=production`. The final process runs as the image's existing non-root `node` user. `PORT=3000` and `HOSTNAME=0.0.0.0` configure the listener. `EXPOSE 3000` only documents that internal port; the run command publishes it.
 
@@ -67,7 +67,7 @@ The order matters: install dependencies and build first, then set `NODE_ENV=prod
 
 ## 4. Build and run with Docker
 
-Install/start Docker Desktop with Linux containers, or Docker Engine on Linux. From the folder containing the Dockerfile:
+First complete the exercise and create your Dockerfile. Then install/start Docker Desktop with Linux containers, or Docker Engine on Linux. From the folder containing your Dockerfile:
 
 ```bash
 docker build -t maison-wendy-restaurant:v1 .
@@ -81,7 +81,6 @@ Check the container:
 ```bash
 docker ps
 docker logs maison-wendy-restaurant
-docker inspect --format '{{.State.Health.Status}}' maison-wendy-restaurant
 curl http://localhost:4081/api/health
 ```
 
